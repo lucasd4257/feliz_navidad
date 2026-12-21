@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tienes una carta</title>
+  <meta name="description" content="Alguien que te quiere te ha escrito por Navidad.">
+  <meta property="og:title" content="Tienes una carta">
+  <meta property="og:description" content="Alguien que te quiere te ha escrito por Navidad.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#17325c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='5' width='32' height='22' rx='2' fill='%23b51f35'/%3E%3Cpath d='M0 6l16 13L32 6' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Delius&family=Grenze+Gotisch:wght@500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-escena="sobre">
+  <div class="cielo" aria-hidden="true"></div>
+  <svg class="colinas" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#8fa9c9" d="M0 130 Q220 20 480 110 T900 80 T1200 120 V300 H0Z"/>
+    <path fill="#bccfe3" d="M0 190 Q300 90 620 170 T1200 150 V300 H0Z"/>
+    <path fill="#e6eff7" d="M0 240 Q340 150 700 215 T1200 210 V300 H0Z"/>
+  </svg>
+
+  <div class="arbol" id="arbol">
+    <svg viewBox="0 0 400 520" aria-hidden="true">
+      <ellipse cx="200" cy="500" rx="150" ry="13" fill="#17325c" opacity=".22"/>
+      <path fill="#5b3a2e" d="M182 430h36v70h-36z"/>
+      <path fill="#164a3f" d="M200 270 Q250 375 355 440 Q325 462 292 446 Q262 472 230 452 Q200 476 170 452 Q138 472 108 446 Q75 462 45 440 Q150 375 200 270Z"/>
+      <path fill="#1d5c4b" d="M200 160 Q240 260 320 326 Q292 346 264 331 Q234 354 200 334 Q166 354 136 331 Q108 346 80 326 Q160 260 200 160Z"/>
+      <path fill="#26705a" d="M200 55 Q228 145 285 206 Q258 224 236 211 Q218 228 200 214 Q182 228 164 211 Q142 224 115 206 Q172 145 200 55Z"/>
+      <g fill="none" stroke="#0e332c" stroke-width="2">
+        <path d="M150 165 Q205 205 254 163"/>
+        <path d="M118 285 Q205 335 284 283"/>
+        <path d="M88 402 Q205 455 314 400"/>
+      </g>
+      <g id="lucecitas"></g>
+      <path id="estrella" d="M200 14l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z"/>
+    </svg>
+    <div id="luces"></div>
+  </div>
+
+  <canvas id="nieve" aria-hidden="true"></canvas>
+
+  <main>
+    <section class="escena escena-sobre" id="escena-sobre">
+      <button class="sobre" id="sobre" type="button" aria-label="Abrir la carta">
+        <span class="sobre-fondo"></span>
+        <span class="sobre-papel"></span>
+        <span class="sobre-frente"></span>
+        <span class="sobre-solapa"></span>
+        <span class="sello">
+          <svg class="sello-mitad izquierda" viewBox="0 0 80 80"><use href="#dibujo-sello"/></svg>
+          <svg class="sello-mitad derecha" viewBox="0 0 80 80"><use href="#dibujo-sello"/></svg>
+        </span>
+      </button>
+      <p class="pista" id="pista">Hay una carta para ti. Toca el sello para abrirla.</p>
+    </section>
+
+    <section class="escena escena-carta" id="escena-carta" hidden>
+      <article class="carta" id="carta" tabindex="-1" aria-labelledby="saludo">
+        <h1 id="saludo"></h1>
+        <div id="parrafos"></div>
+        <p class="firma"><span id="despedida"></span><strong id="firma"></strong></p>
+        <button class="boton" id="ir-arbol" type="button">Hay algo más para ti</button>
+      </article>
+    </section>
+
+    <section class="escena escena-arbol" id="escena-arbol" hidden>
+      <h2 id="titulo-final" tabindex="-1" hidden>Feliz Navidad</h2>
+      <p class="razon" id="razon" aria-live="polite"></p>
+      <button class="boton boton-claro" id="releer" type="button" hidden>Leer la carta otra vez</button>
+    </section>
+  </main>
+
+  <button class="control animaciones" id="animaciones" type="button" hidden>Activar animaciones</button>
+  <button class="control musica" id="musica" type="button" hidden>Poner música</button>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="dibujo-sello" viewBox="0 0 80 80">
+      <path fill="#d9a441" d="M40 3c9-1 13 5 20 8s15 6 16 15-2 13-1 21-3 16-11 20-13 9-23 9-16-3-23-8S6 58 4 48s2-14 3-22S14 13 22 10 32 4 40 3z"/>
+      <circle cx="40" cy="40" r="26" fill="#c48d2c"/>
+      <path fill="#f3cf7d" d="M40 56C27 47 23 41 23 34c0-10 13-12 17-3 4-9 17-7 17 3 0 7-4 13-17 22z"/>
+    </symbol>
+  </svg>
+
+  <noscript><p class="sin-js">Activa JavaScript en tu navegador para abrir la carta.</p></noscript>
+  <script src="mensaje.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
